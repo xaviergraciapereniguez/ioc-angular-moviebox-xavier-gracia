@@ -1,0 +1,113 @@
+{
+  "movies": [
+    {
+      "id": "1",
+      "titol": "Harakiri",
+      "descripcio": "Un samurai sense amo demana permís per practicar seppuku en una residència feudal.",
+      "categoria": "Drama",
+      "dataActualitzacio": "2026-10-18",
+      "valoracio": 4.8,
+      "destacat": true
+    },
+    {
+      "id": "2",
+      "titol": "Seven Samurai",
+      "descripcio": "Set samurais protegeixen un poble de camperols dels atacs de bandits.",
+      "categoria": "Acció",
+      "dataActualitzacio": "2026-10-19",
+      "valoracio": 4.9,
+      "destacat": true
+    },
+    {
+      "id": "3",
+      "titol": "Tokyo Story",
+      "descripcio": "Una parella gran viatja a Tòquio per visitar els seus fills.",
+      "categoria": "Drama",
+      "dataActualitzacio": "2026-10-20",
+      "valoracio": 4.7,
+      "destacat": true
+    },
+    {
+      "id": "4",
+      "titol": "In the Mood for Love",
+      "descripcio": "Dos veïns descobreixen que les seves parelles mantenen una relació.",
+      "categoria": "Romàntic",
+      "dataActualitzacio": "2026-10-21",
+      "valoracio": 4.8,
+      "destacat": false
+    },
+    {
+      "id": "5",
+      "titol": "Stalker",
+      "descripcio": "Un guia acompanya dos homes a través d'un territori misteriós conegut com la Zona.",
+      "categoria": "Ciència-ficció",
+      "dataActualitzacio": "2026-10-22",
+      "valoracio": 4.6,
+      "destacat": true
+    },
+    {
+      "id": "6",
+      "titol": "The Apartment",
+      "descripcio": "Un treballador d'una companyia d'assegurances presta el seu apartament als seus superiors.",
+      "categoria": "Comedia",
+      "dataActualitzacio": "2026-10-23",
+      "valoracio": 4.7,
+      "destacat": false
+    },
+    {
+      "id": "7",
+      "titol": "Persona",
+      "descripcio": "Una infermera té cura d'una actriu que ha deixat de parlar.",
+      "categoria": "Drama",
+      "dataActualitzacio": "2026-10-24",
+      "valoracio": 4.5,
+      "destacat": false
+    },
+    {
+      "id": "8",
+      "titol": "Chungking Express",
+      "descripcio": "Dues històries d'amor es creuen en una Hong Kong nocturna.",
+      "categoria": "Romàntic",
+      "dataActualitzacio": "2026-10-25",
+      "valoracio": 4.6,
+      "destacat": false
+    },
+    {
+      "id": "9",
+      "titol": "The Seventh Seal",
+      "descripcio": "Un cavaller medieval juga una partida d'escacs amb la Mort.",
+      "categoria": "Fantasia",
+      "dataActualitzacio": "2026-10-26",
+      "valoracio": 4.7,
+      "destacat": true
+    },
+    {
+      "id": "10",
+      "titol": "Paris, Texas",
+      "descripcio": "Un home reapareix després d'anys d'absència i intenta reconstruir la seva vida familiar.",
+      "categoria": "Drama",
+      "dataActualitzacio": "2026-10-27",
+      "valoracio": 4.6,
+      "destacat": false
+    },
+    {
+      "titol": "Pel·lícula prova POST",
+      "descripcio": "Prova de creació",
+      "categoria": "Drama",
+      "dataActualitzacio": "2026-11-22",
+      "valoracio": 4,
+      "destacat": false,
+      "id": "iOd-kNEs-dc"
+    },
+    {
+      "titol": "dsdas",
+      "descripcio": "dsadsadsadsa",
+      "categoria": "Drama",
+      "dataActualitzacio": "2026-11-26",
+      "valoracio": 3,
+      "destacat": true,
+      "id": "r6VvruDiAlI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

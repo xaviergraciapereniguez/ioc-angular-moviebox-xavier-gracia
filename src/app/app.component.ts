@@ -1,46 +1,71 @@
-
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+import { MovieService } from './services/movie.service';
+
 import {
   BarraFiltresComponent,
   type FiltresMovie,
 } from './components/barra-filtres/barra-filtres.component';
+
 import { LlistaMovieComponent } from './components/llista-movie/llista-movie.component';
-import { MOVIES_MOCK } from './mocks/dades-mock';
 import { Movie } from './models/movie.model';
+
+import { FormulariMovie } from './components/formulari-movie/formulari-movie.component';
 
 @Component({
   imports: [
     RouterOutlet,
     BarraFiltresComponent,
     LlistaMovieComponent,
+    FormulariMovie,
   ],
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
 })
-export class App {
+export class App implements OnInit {
+  readonly movieService = inject(MovieService);
+
   movies: Movie[] = [];
   moviesFiltrats: Movie[] = [];
   movieSeleccionat: Movie | undefined = undefined;
 
-  carregant = signal(true);
+  carregant = computed(() => {
+    const estat = this.movieService.estat().estat;
+    return estat === 'inicial' || estat === 'carregant';
+  });
 
-  constructor() {
-    setTimeout(() => {
-      this.movies = MOVIES_MOCK;
-      this.moviesFiltrats = MOVIES_MOCK;
-      this.carregant.set(false);
-    }, 800);
-  }
+  error = computed(() => this.movieService.estat().error);
 
   filtresActuals: FiltresMovie = {
     text: '',
     categoria: 'Totes',
   };
 
+  constructor() {
+    effect(() => {
+      const estat = this.movieService.estat();
+
+      if (estat.estat === 'exit') {
+        this.movies = estat.movies;
+        this.actualitzaFiltres(this.filtresActuals);
+      }
+
+      if (estat.estat === 'error') {
+        this.movies = [];
+        this.moviesFiltrats = [];
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    this.movieService.carregarTot();
+  }
+
   actualitzaFiltres(filtres: FiltresMovie): void {
     this.filtresActuals = filtres;
+
     const text = filtres.text.trim().toLocaleLowerCase('ca');
 
     this.moviesFiltrats = this.movies.filter((movie) => {
@@ -48,14 +73,15 @@ export class App {
         filtres.categoria === 'Totes' ||
         movie.categoria === filtres.categoria;
 
+      const contingut =
+        `${movie.titol} ${movie.descripcio}`.toLocaleLowerCase('ca');
+
       const textCoincideix =
-        text === '' || this.conteText(movie, text);
+        text === '' || contingut.includes(text);
 
       return categoriaCoincideix && textCoincideix;
     });
 
-    // Si la pel·lícula seleccionada ja no coincideix amb els filtres,
-    // tanquem el detall.
     if (
       this.movieSeleccionat &&
       !this.moviesFiltrats.includes(this.movieSeleccionat)
@@ -72,10 +98,7 @@ export class App {
     this.movieSeleccionat = undefined;
   }
 
-  private conteText(movie: Movie, text: string): boolean {
-    const contingut =
-      `${movie.titol} ${movie.descripcio}`.toLocaleLowerCase('ca');
-
-    return contingut.includes(text);
+  reintentaCarrega(): void {
+    this.movieService.reintentar();
   }
 }

@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EtiquetaMovie } from './etiqueta-movie.component';
+import { EtiquetaMovieComponent } from './etiqueta-movie.component';
 
-describe('EtiquetaMovie', () => {
-  let component: EtiquetaMovie;
-  let fixture: ComponentFixture<EtiquetaMovie>;
+describe('EtiquetaMovieComponent', () => {
+  let component: EtiquetaMovieComponent;
+  let fixture: ComponentFixture<EtiquetaMovieComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EtiquetaMovie],
+      imports: [EtiquetaMovieComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(EtiquetaMovie);
+    fixture = TestBed.createComponent(EtiquetaMovieComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -76,3 +76,44 @@
     }
   }
 }
+
+.historial {
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cfd8dc;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    color: #263238;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .cerca-historial {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid #1976d2;
+    border-radius: 20px;
+    background: #fff;
+    color: #1976d2;
+    cursor: pointer;
+
+    &:hover {
+      background: #1976d2;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #ffb300;
+      outline-offset: 2px;
+    }
+  }
+}

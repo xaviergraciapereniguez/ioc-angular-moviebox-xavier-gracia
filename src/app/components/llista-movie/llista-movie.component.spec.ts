@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LlistaMovie } from './llista-movie.component';
+import { LlistaMovieComponent } from './llista-movie.component';
 
-describe('LlistaMovie', () => {
-  let component: LlistaMovie;
-  let fixture: ComponentFixture<LlistaMovie>;
+describe('LlistaMovieComponent', () => {
+  let component: LlistaMovieComponent;
+  let fixture: ComponentFixture<LlistaMovieComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LlistaMovie],
+      imports: [LlistaMovieComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LlistaMovie);
+    fixture = TestBed.createComponent(LlistaMovieComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

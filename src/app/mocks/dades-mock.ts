@@ -2,7 +2,7 @@ import type { Movie } from '../models/movie.model';
 
 export const MOVIES_MOCK: Movie[] = [
   {
-    id: 1,
+    id: '1',
     titol: 'Harakiri',
     descripcio: 'Un samurai sense amo demana fer-se el seppuku a la residència d’un poderós clan.',
     categoria: 'Drama',
@@ -11,7 +11,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 2,
+    id: '2',
     titol: 'The Human Condition III: A Soldier’s Prayer',
     descripcio: 'Un soldat japonès intenta sobreviure al final de la Segona Guerra Mundial.',
     categoria: 'Drama bèl·lic',
@@ -20,7 +20,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 3,
+    id: '3',
     titol: '12 Angry Men',
     descripcio: 'Dotze membres d’un jurat han de decidir si un acusat és culpable.',
     categoria: 'Drama judicial',
@@ -29,7 +29,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 4,
+    id: '4',
     titol: 'Come and See',
     descripcio: 'Un adolescent viu els horrors de la guerra durant l’ocupació nazi de Bielorússia.',
     categoria: 'Drama bèl·lic',
@@ -38,7 +38,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 5,
+    id: '5',
     titol: 'High and Low',
     descripcio: 'Un empresari queda atrapat en un cas de segrest que posa en perill la seva família.',
     categoria: 'Crim',
@@ -47,7 +47,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 6,
+    id: '6',
     titol: 'Seven Samurai',
     descripcio: 'Set samurais s’uneixen per defensar un poble dels atacs de bandits.',
     categoria: 'Acció',
@@ -56,7 +56,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 7,
+    id: '7',
     titol: 'The Shawshank Redemption',
     descripcio: 'Un pres condemnat a cadena perpètua manté l’esperança i construeix una amistat a la presó.',
     categoria: 'Drama',
@@ -65,7 +65,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 8,
+    id: '8',
     titol: 'The Godfather Part II',
     descripcio: 'La història de la família Corleone continua entre el poder, la lleialtat i la traïció.',
     categoria: 'Crim',
@@ -74,7 +74,7 @@ export const MOVIES_MOCK: Movie[] = [
     destacat: true
   },
   {
-    id: 9,
+    id: '9',
     titol: 'The Human Condition I: No Greater Love',
     descripcio: 'Un pacifista japonès afronta els dilemes morals d’un camp de treball durant la guerra.',
     categoria: 'Drama bèl·lic',
@@ -82,7 +82,7 @@ export const MOVIES_MOCK: Movie[] = [
     valoracio: 4.5
   },
   {
-    id: 10,
+    id: '10',
     titol: 'City of God',
     descripcio: 'Dos joves segueixen camins diferents en un barri marcat per la violència i el crim.',
     categoria: 'Crim',

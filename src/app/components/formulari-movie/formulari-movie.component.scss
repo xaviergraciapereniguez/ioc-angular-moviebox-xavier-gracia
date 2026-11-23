@@ -1,0 +1,99 @@
+
+.formulari-movie {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  background: #f5f7fa;
+
+  h2 {
+    margin-top: 0;
+    color: #1976d2;
+  }
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem;
+    border: 1px solid #b8c4d1;
+    border-radius: 5px;
+    font: inherit;
+    background: white;
+  }
+
+  small {
+    color: #b42318;
+  }
+}
+
+.camp:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.camp-checkbox {
+  flex-direction: row;
+  align-items: center;
+
+  input {
+    width: auto;
+  }
+}
+
+button {
+  justify-self: start;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 5px;
+  background: #1976d2;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #0d47a1;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.missatge-exit {
+  color: #18743a;
+  font-weight: 600;
+}
+
+.missatge-error {
+  color: #b42318;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .camp:nth-child(2) {
+    grid-column: 1;
+  }
+}

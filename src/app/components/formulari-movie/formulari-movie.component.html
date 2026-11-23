@@ -1,0 +1,69 @@
+<section class="formulari-movie">
+  <h2>Afegir una pel·lícula</h2>
+
+  <form [formGroup]="formulari" (ngSubmit)="crearMovie()">
+
+    <div class="camp">
+      <label for="titol">Títol</label>
+      <input id="titol" type="text" formControlName="titol" aria-describedby="titol-error"/>
+
+      @if (formulari.controls.titol.touched && formulari.controls.titol.invalid) {
+        <small id="titol-error" role="alert">
+          El títol és obligatori i ha de tenir almenys 2 caràcters.
+        </small>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="descripcio">Descripció</label>
+      <textarea id="descripcio" formControlName="descripcio" aria-describedby="descripcio-error"></textarea>
+
+      @if (formulari.controls.descripcio.touched && formulari.controls.descripcio.invalid) {
+        <small id="descripcio-error" role="alert">
+          La descripció ha de tenir almenys 10 caràcters.
+        </small>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="categoria">Categoria</label>
+      <select id="categoria" formControlName="categoria">
+        @for (genere of generes; track genere) {
+          <option [value]="genere">{{ genere }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="camp">
+      <label for="dataActualitzacio">Data d'actualització</label>
+      <input id="dataActualitzacio" type="date" formControlName="dataActualitzacio" />
+    </div>
+
+    <div class="camp">
+      <label for="valoracio">Valoració (0-5)</label>
+      <input id="valoracio" type="number" min="0" max="5" step="0.1" formControlName="valoracio" />
+    </div>
+
+    <div class="camp camp-checkbox">
+      <input id="destacat" type="checkbox" formControlName="destacat" />
+      <label for="destacat">Pel·lícula destacada</label>
+    </div>
+
+    <button type="submit" [disabled]="formulari.invalid || enviant">
+      @if (enviant) {
+        Creant...
+      } @else {
+        Crear pel·lícula
+      }
+    </button>
+
+    @if (missatgeExit) {
+      <p class="missatge-exit" role="status">{{ missatgeExit }}</p>
+    }
+
+    @if (missatgeError) {
+      <p class="missatge-error" role="alert">{{ missatgeError }}</p>
+    }
+
+  </form>
+</section>

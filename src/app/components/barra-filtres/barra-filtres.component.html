@@ -1,27 +1,54 @@
-
-<form class="filtres" #formulariFiltres="ngForm" (ngSubmit)="aplicaFiltres()" aria-label="Filtres del catàleg de pel·lícules" >
+<form
+  class="filtres"
+  [formGroup]="formulari"
+  (ngSubmit)="aplicaFiltres()"
+  aria-label="Filtres del catàleg de pel·lícules"
+>
   <div class="camp">
     <label for="cerca-movie">Cerca per títol o descripció</label>
 
-    <input id="cerca-movie" name="text" type="search" [(ngModel)]="filtres.text" #campText="ngModel" minlength="3" placeholder="Opcional, mínim 3 caràcters" aria-describedby="text-ajuda" [attr.aria-invalid]="campText.invalid && (campText.dirty || campText.touched)" [attr.aria-describedby]="campText.invalid && (campText.dirty || campText.touched) ? 'text-ajuda text-error' : 'text-ajuda'" />
+    <input
+      id="cerca-movie"
+      type="search"
+      formControlName="text"
+      placeholder="Opcional, mínim 3 caràcters"
+      aria-describedby="text-ajuda"
+    />
 
-    <span id="text-ajuda" class="ajuda"> Opcional: si escriviu text, ha de tenir 3 caràcters com a mínim. Podeu filtrar només per categoria. </span>
+    <span id="text-ajuda" class="ajuda">
+      Opcional: si escriviu text, ha de tenir 3 caràcters com a mínim.
+    </span>
 
-    @if (campText.invalid && (campText.dirty || campText.touched)) {
-      <strong id="text-error" class="error" role="alert">
+    @if (
+      formulari.controls.text.invalid &&
+      formulari.controls.text.touched &&
+      formulari.controls.text.errors?.['minlength']
+    ) {
+      <strong class="error" role="alert">
         La cerca ha de tenir almenys 3 caràcters.
+      </strong>
+    }
+
+    @if (formulari.controls.text.pending) {
+      <span class="ajuda" role="status">
+        Comprovant si hi ha resultats...
+      </span>
+    }
+
+    @if (
+      formulari.controls.text.touched &&
+      formulari.controls.text.errors?.['senseResultats']
+    ) {
+      <strong class="error" role="alert">
+        No s'han trobat pel·lícules amb aquest terme.
       </strong>
     }
   </div>
 
   <div class="camp">
-    <label for="categoria-movie">Genere</label>
+    <label for="categoria-movie">Gènere</label>
 
-    <select
-      id="categoria-movie"
-      name="categoria"
-      [(ngModel)]="filtres.categoria"
-    >
+    <select id="categoria-movie" formControlName="categoria">
       @for (categoria of categories; track categoria) {
         <option [ngValue]="categoria">{{ categoria }}</option>
       }
@@ -29,7 +56,10 @@
   </div>
 
   <div class="accions">
-    <button type="submit" [disabled]="formulariFiltres.invalid">
+    <button
+      type="submit"
+      [disabled]="formulari.invalid || formulari.pending"
+    >
       Aplicar filtres
     </button>
 
@@ -42,3 +72,22 @@
     </button>
   </div>
 </form>
+@if (historial.length > 0) {
+  <div class="historial">
+    <h3>Historial de cerques</h3>
+
+    <ul>
+      @for (terme of historial; track $index) {
+        <li>
+          <button
+            type="button"
+            class="cerca-historial"
+            (click)="recuperaCerca(terme)"
+          >
+            {{ terme }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+}

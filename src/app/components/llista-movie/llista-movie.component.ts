@@ -10,7 +10,7 @@ import { TargetaMovieComponent } from '../targeta-movie/targeta-movie.component'
 })
 export class LlistaMovieComponent {
   @Input({ required: true }) movies: Movie[] = [];
-  @Input() movieSeleccionatId?: number;
+  @Input() movieSeleccionatId?: string;
   @Output() selecciona = new EventEmitter<Movie>();
 
   propagaSeleccio(movie: Movie): void {
