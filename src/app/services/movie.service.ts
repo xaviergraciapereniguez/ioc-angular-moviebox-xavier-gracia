@@ -107,6 +107,12 @@ crearMovie(nou: NouMovie): Observable<Movie> {
     );
   }
 
+  obtenirPerId(id: string): Observable<Movie>{
+     return this.http.get<MovieApiResponse>(`${this.apiUrl}/${id}`).pipe(
+    map(adaptarMovieApi)
+  );
+  }
+
   private obtenirMovies(
     criteris: CriterisCerca
   ): Observable<Movie[]> {

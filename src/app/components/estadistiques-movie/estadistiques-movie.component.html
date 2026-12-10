@@ -1,0 +1,12 @@
+<section>
+  <h2>Resum del catàleg</h2>
+  <p>
+    Pel·lícules: <strong>{{ movies.length }}</strong> ·
+    Valoració mitjana: <strong>★ {{ valoracioMitjana | number: '1.1-1' }}</strong>
+  </p>
+  <ul>
+    @for (fila of perGenere; track fila.genere) {
+      <li>{{ fila.genere }}: {{ fila.total }}</li>
+    }
+  </ul>
+</section>

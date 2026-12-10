@@ -1,0 +1,10 @@
+<h2>Estadístiques</h2>
+<p>Aquesta secció es carrega de manera diferida.</p>
+
+@defer (on viewport) {
+  <app-estadistiques-movie [movies]="movies()" />
+} @placeholder {
+  <p>Les estadístiques es carregaran quan arribeu aquí.</p>
+} @loading (minimum 300ms) {
+  <p role="status">Carregant estadístiques...</p>
+}

@@ -1,10 +1,14 @@
-<section class="graella" aria-label="Llistat de pelicules">
-  @for (movie of movies; track movie.id) {
-    <app-targeta-movie
-      [movie]="movie"
-      [seleccionada]="movie.id === movieSeleccionatId"
-      (selecciona)="propagaSeleccio($event)" />
-  } @empty {
-    <p class="missatge-buit" role="status">No hi ha pelicules per mostrar.</p>
-  }
-</section>
+<p role="status">{{ movies.length }} pel·lícules</p>
+
+@if (movies.length > 0) {
+  <cdk-virtual-scroll-viewport class="viewport" [itemSize]="alcadaFila" aria-label="Llistat de pel·lícules">
+    <div class="fila" *cdkVirtualFor="let movie of movies; trackBy: trackById">
+      <app-targeta-movie
+        [movie]="movie"
+        [seleccionada]="movie.id === movieSeleccionatId"
+        (selecciona)="propagaSeleccio($event)" />
+    </div>
+  </cdk-virtual-scroll-viewport>
+} @else {
+  <p class="missatge-buit" role="status">No hi ha pel·lícules per mostrar.</p>
+}

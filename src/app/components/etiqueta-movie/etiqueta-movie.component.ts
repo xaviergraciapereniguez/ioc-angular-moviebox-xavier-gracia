@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
-import { Genere } from '../../models/movie.model';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';import { Genere } from '../../models/movie.model';
 
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   selector: 'app-etiqueta-movie',
   styleUrl: './etiqueta-movie.component.scss',

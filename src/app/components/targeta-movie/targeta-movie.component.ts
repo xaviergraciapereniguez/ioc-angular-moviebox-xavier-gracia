@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Movie } from '../../models/movie.model';
 import { EtiquetaMovieComponent } from '../etiqueta-movie/etiqueta-movie.component';
 
+
 @Component({
   imports: [DatePipe, EtiquetaMovieComponent],
   selector: 'app-targeta-movie',

@@ -1,95 +1,44 @@
-<a class="skip-link" href="#contingut-principal">
-  Salta al contingut principal
+<a class="salt-contingut" href="#contingut">
+  Saltar al contingut principal
 </a>
 
 <header class="capcalera">
   <h1>MovieBox</h1>
-  <p>Catàleg de pel·lícules</p>
+
+  <nav aria-label="Navegació principal">
+    <a routerLink="/pellicules" routerLinkActive="actiu" [routerLinkActiveOptions]="{ exact: true }">
+      Pel·lícules
+    </a>
+
+    <a routerLink="/estadistiques" routerLinkActive="actiu">
+      Estadístiques
+    </a>
+
+    <a routerLink="/admin/nova" routerLinkActive="actiu">
+      Administració
+    </a>
+
+    @if (auth.usuari(); as usuari) {
+    <button type="button" class="sessio" (click)="auth.tanca()">
+      Sortir ({{ usuari.nom }})
+    </button>
+    } @else {
+    <a routerLink="/login" routerLinkActive="actiu">Inici de sessió</a>
+    }
+  </nav>
 </header>
 
-<main class="contenidor" id="contingut-principal" tabindex="-1">
-  <app-barra-filtres
-    class="filtres-zona"
-    (filtresCanviats)="actualitzaFiltres($event)"
-  />
-
-  @if (carregant()) {
-    <section class="estat-carregant" aria-live="polite" aria-busy="true">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>Carregant pel·lícules...</p>
-    </section>
-  } @else if (error()) {
-    <section class="estat-error" role="alert">
-      <h2>No s'han pogut carregar les pel·lícules</h2>
-      <p>{{ error() }}</p>
-      <button type="button" (click)="reintentaCarrega()">
-        Reintentar
-      </button>
-    </section>
+<nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+  @for (molla of molles(); track molla.url; let ultima = $last) {
+  @if (ultima) {
+  <span aria-current="page">{{ molla.etiqueta }}</span>
   } @else {
-    <section class="resultats">
-      <h2>
-        Pel·lícules
-        <span class="comptador" aria-live="polite">
-          {{ moviesFiltrats.length }} de {{ movies.length }}
-        </span>
-      </h2>
-
-      @if (filtresActuals.text || filtresActuals.categoria !== 'Totes') {
-        <p class="info-filtres">
-          Filtres actius:
-          @if (filtresActuals.text) {
-            text «{{ filtresActuals.text }}»
-          }
-          @if (filtresActuals.categoria !== 'Totes') {
-            categoria {{ filtresActuals.categoria }}
-          }
-        </p>
-      }
-
-      @if (moviesFiltrats.length > 0) {
-        <app-llista-movie
-          [movies]="moviesFiltrats"
-          [movieSeleccionatId]="movieSeleccionat?.id"
-          (selecciona)="seleccionaMovie($event)"
-        />
-      } @else {
-        <div class="sense-resultats" role="status">
-          <p>No s'ha trobat cap pel·lícula amb aquests filtres.</p>
-          <p>Prova un altre text o tria la categoria «Totes».</p>
-        </div>
-      }
-    </section>
+  <a [routerLink]="molla.url">{{ molla.etiqueta }}</a>
+  <span aria-hidden="true"> › </span>
   }
+  }
+</nav>
 
-  <aside class="detall" aria-live="polite">
-    @if (movieSeleccionat) {
-      <h2>{{ movieSeleccionat.titol }}</h2>
-      <p>{{ movieSeleccionat.descripcio }}</p>
-      <p>
-        <strong>Categoria:</strong>
-        {{ movieSeleccionat.categoria }}
-      </p>
-      <p>
-        <strong>Data d'actualització:</strong>
-        {{ movieSeleccionat.dataActualitzacio }}
-      </p>
-      <p>
-        <strong>Valoració:</strong>
-        {{ movieSeleccionat.valoracio }}
-      </p>
-
-      <button type="button" (click)="tancaDetall()">
-        Tancar detall
-      </button>
-    } @else {
-      <p>Selecciona una pel·lícula per veure'n els detalls.</p>
-    }
-  </aside>
-
-  <section class="zona-creacio">
-    <app-formulari-movie />
-  </section>
+<main id="contingut" class="contenidor">
+  <router-outlet />
 </main>
-
-<router-outlet/>

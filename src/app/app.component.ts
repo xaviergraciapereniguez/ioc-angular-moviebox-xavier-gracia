@@ -1,104 +1,57 @@
-import { Component, OnInit, computed, effect, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MovieService } from './services/movie.service';
+import { filter } from 'rxjs';
 
-import {
-  BarraFiltresComponent,
-  type FiltresMovie,
-} from './components/barra-filtres/barra-filtres.component';
+import { AuthService } from './services/auth.service';
 
-import { LlistaMovieComponent } from './components/llista-movie/llista-movie.component';
-import { Movie } from './models/movie.model';
 
-import { FormulariMovie } from './components/formulari-movie/formulari-movie.component';
+interface Molla {
+  etiqueta: string;
+  url: string;
+}
 
 @Component({
   imports: [
-    RouterOutlet,
-    BarraFiltresComponent,
-    LlistaMovieComponent,
-    FormulariMovie,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet
   ],
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
 })
-export class App implements OnInit {
-  readonly movieService = inject(MovieService);
 
-  movies: Movie[] = [];
-  moviesFiltrats: Movie[] = [];
-  movieSeleccionat: Movie | undefined = undefined;
+export class App {
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  readonly auth = inject(AuthService);   // secció 5; fins llavors, comenteu aquesta línia i el seu ús a la plantilla
 
-  carregant = computed(() => {
-    const estat = this.movieService.estat().estat;
-    return estat === 'inicial' || estat === 'carregant';
-  });
-
-  error = computed(() => this.movieService.estat().error);
-
-  filtresActuals: FiltresMovie = {
-    text: '',
-    categoria: 'Totes',
-  };
+  readonly molles = signal<Molla[]>([]);
 
   constructor() {
-    effect(() => {
-      const estat = this.movieService.estat();
-
-      if (estat.estat === 'exit') {
-        this.movies = estat.movies;
-        this.actualitzaFiltres(this.filtresActuals);
-      }
-
-      if (estat.estat === 'error') {
-        this.movies = [];
-        this.moviesFiltrats = [];
-      }
-    });
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd)
+    ).subscribe(() => this.molles.set(this.construeixMolles()));
   }
 
-  ngOnInit(): void {
-    this.movieService.carregarTot();
-  }
+  /** Recorre la ruta activa i recull els breadcrumb de cada nivell */
+  private construeixMolles(): Molla[] {
+    const molles: Molla[] = [{ etiqueta: 'Inici', url: '/' }];
+    let url = '';
+    let actual = this.route.root;
 
-  actualitzaFiltres(filtres: FiltresMovie): void {
-    this.filtresActuals = filtres;
-
-    const text = filtres.text.trim().toLocaleLowerCase('ca');
-
-    this.moviesFiltrats = this.movies.filter((movie) => {
-      const categoriaCoincideix =
-        filtres.categoria === 'Totes' ||
-        movie.categoria === filtres.categoria;
-
-      const contingut =
-        `${movie.titol} ${movie.descripcio}`.toLocaleLowerCase('ca');
-
-      const textCoincideix =
-        text === '' || contingut.includes(text);
-
-      return categoriaCoincideix && textCoincideix;
-    });
-
-    if (
-      this.movieSeleccionat &&
-      !this.moviesFiltrats.includes(this.movieSeleccionat)
-    ) {
-      this.movieSeleccionat = undefined;
+    while (actual.firstChild) {
+      actual = actual.firstChild;
+      const segments = actual.snapshot.url.map((s) => s.path).join('/');
+      if (segments) {
+        url += `/${segments}`;
+      }
+      const etiqueta = actual.snapshot.data['breadcrumb'];
+      if (etiqueta && molles[molles.length - 1].etiqueta !== etiqueta) {
+        molles.push({ etiqueta, url });
+      }
     }
-  }
-
-  seleccionaMovie(movie: Movie): void {
-    this.movieSeleccionat = movie;
-  }
-
-  tancaDetall(): void {
-    this.movieSeleccionat = undefined;
-  }
-
-  reintentaCarrega(): void {
-    this.movieService.reintentar();
+    return molles;
   }
 }

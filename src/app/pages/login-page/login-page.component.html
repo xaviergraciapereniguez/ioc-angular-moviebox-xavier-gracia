@@ -1,0 +1,27 @@
+<form class="login" [formGroup]="formulari" (ngSubmit)="entra()" aria-label="Inici de sessió">
+  <h2>Inici de sessió</h2>
+
+  @if (returnUrl !== '/pellicules') {
+    <p role="status">Cal iniciar sessió per accedir a <code>{{ returnUrl }}</code>.</p>
+  }
+
+  <div class="camp">
+    <label for="nom">Nom d'usuari</label>
+    <input id="nom" type="text" formControlName="nom" autocomplete="username" />
+    @if (formulari.controls.nom.invalid && formulari.controls.nom.touched) {
+      <p role="alert">Escriviu un nom de 3 caràcters com a mínim.</p>
+    }
+  </div>
+
+  <div class="camp">
+    <label for="contrasenya">Contrasenya</label>
+    <input id="contrasenya" type="password" formControlName="contrasenya" autocomplete="current-password" />
+  </div>
+
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="formulari.invalid">Entra</button>
+  <p>Credencials de prova: qualsevol nom i la contrasenya <code>ioc2026</code>.</p>
+</form>

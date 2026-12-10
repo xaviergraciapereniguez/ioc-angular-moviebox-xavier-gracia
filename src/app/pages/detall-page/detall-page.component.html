@@ -1,0 +1,40 @@
+@if (estat().carregant) {
+  <p role="status">Carregant pel·lícula...</p>
+} @else if (estat().movie; as movie) {
+  <article class="detall">
+    <h2>{{ movie.titol }} <small>{{ movie.categoria }}</small></h2>
+
+    <nav class="pestanyes" aria-label="Seccions del detall">
+      <a [routerLink]="[]" [queryParams]="{ tab: 'descripcio' }" queryParamsHandling="merge"
+         [class.activa]="pestanya() === 'descripcio'">Descripció</a>
+      <a [routerLink]="[]" [queryParams]="{ tab: 'dades' }" queryParamsHandling="merge"
+         [class.activa]="pestanya() === 'dades'">Dades i valoració</a>
+    </nav>
+
+    @switch (pestanya()) {
+      @case ('dades') {
+        <dl>
+          <dt>Valoració</dt><dd>★ {{ movie.valoracio }}/5</dd>
+          <dt>Última actualització</dt><dd>{{ movie.dataActualitzacio | date: 'dd/MM/yyyy' }}</dd>
+          <dt>Destacada</dt><dd>{{ movie.destacat ? 'Sí' : 'No' }}</dd>
+        </dl>
+      }
+      @default {
+        <p>{{ movie.descripcio }}</p>
+      }
+    }
+
+    <div class="accions">
+      <button type="button" (click)="canviaPestanya(pestanya() === 'dades' ? 'descripcio' : 'dades')">
+        Canvia de pestanya
+      </button>
+      <button type="button" (click)="tornaAlCataleg()">Torna al catàleg</button>
+    </div>
+  </article>
+} @else {
+  <section class="detall">
+    <h2>Pel·lícula no trobada</h2>
+    <p>{{ estat().error }}</p>
+    <a routerLink="/pellicules">Torna al catàleg</a>
+  </section>
+}

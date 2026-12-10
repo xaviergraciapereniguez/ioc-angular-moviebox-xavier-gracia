@@ -1,0 +1,20 @@
+<section class="cataleg">
+  <h2>Catàleg de pel·lícules</h2>
+
+  <app-barra-filtres
+    [valorsInicials]="filtresActuals()"
+    (filtresCanviats)="actualitzaFiltres($event)" />
+
+  @if (carregant()) {
+    <p role="status">Carregant pel·lícules...</p>
+  } @else if (error()) {
+    <div role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="reintentaCarrega()">Reintentar</button>
+    </div>
+  } @else {
+    <app-llista-movie
+      [movies]="movies()"
+      (selecciona)="veureDetall($event)" />
+  }
+</section>

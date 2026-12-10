@@ -1,19 +1,16 @@
-.graella {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+.viewport {
+  height: 520px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.fila {
+  box-sizing: border-box;
+  height: 220px;
+  padding: 0.5rem 0.75rem;
 }
 
 .missatge-buit {
-  grid-column: 1 / -1;
   padding: 3rem 1rem;
   text-align: center;
-  color: #666;
-}
-
-@media (max-width: 768px) {
-  .graella {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
 }

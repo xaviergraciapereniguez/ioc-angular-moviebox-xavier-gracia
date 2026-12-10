@@ -1,10 +1,5 @@
-﻿import { Component, EventEmitter, Output, inject, OnInit } from '@angular/core';
-import {
-  ReactiveFormsModule,
-  FormBuilder,
-  Validators,
-  AsyncValidatorFn,
-} from '@angular/forms';
+﻿import {Component, EventEmitter, Input, Output, inject, OnInit, } from '@angular/core';
+import {ReactiveFormsModule, FormBuilder, Validators, AsyncValidatorFn,} from '@angular/forms';
 import { Observable, of, timer } from 'rxjs';
 import { catchError, filter, map, switchMap, take } from 'rxjs';
 
@@ -30,6 +25,19 @@ export class BarraFiltresComponent implements OnInit {
   private readonly CLAU_HISTORIAL = 'moviebox_historial_cerques';
 
   @Output() filtresCanviats = new EventEmitter<FiltresMovie>();
+
+  @Input()
+  set valorsInicials(filtres: FiltresMovie | undefined) {
+
+    if (filtres) {
+
+    this.formulari.patchValue(filtres, {
+      emitEvent: false,
+    });
+
+  }
+
+}
 
   historial: string[] = [];
 

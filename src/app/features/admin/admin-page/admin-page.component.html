@@ -1,0 +1,14 @@
+<section class="admin">
+  <h2>Administració del catàleg</h2>
+
+  @if (auth.usuari(); as usuari) {
+    <p>Sessió iniciada com a <strong>{{ usuari.nom }}</strong>.</p>
+  }
+
+  <app-formulari-movie />
+
+  <p>
+    <button type="button" (click)="vesAlCataleg()">Veure el catàleg actualitzat</button>
+    <a routerLink="/pellicules">o torna amb un enllaç</a>
+  </p>
+</section>

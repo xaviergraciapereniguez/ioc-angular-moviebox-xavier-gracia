@@ -107,6 +107,24 @@
       "valoracio": 3,
       "destacat": true,
       "id": "r6VvruDiAlI"
+    },
+    {
+      "titol": "Peli admin",
+      "descripcio": "dsdasdsadas",
+      "categoria": "Fantasia",
+      "dataActualitzacio": "2026-11-30",
+      "valoracio": 4,
+      "destacat": false,
+      "id": "eQy4f9Fq1_Y"
+    },
+    {
+      "titol": "bnghjgjkgghj",
+      "descripcio": "jhkjhgjkhgjhkgjhgjgjk",
+      "categoria": "Documental",
+      "dataActualitzacio": "2026-11-05",
+      "valoracio": 5,
+      "destacat": true,
+      "id": "Rk7KOFgtqTY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
